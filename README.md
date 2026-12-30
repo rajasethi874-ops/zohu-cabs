@@ -19,9 +19,11 @@ The site shows no prices, because fares change daily. Customers send their trip 
 
 The site is served by GitHub Pages from the `main` branch (root folder) of `rajasethi874-ops/zohu-cabs`. Every push to `main` updates it within a few minutes.
 
+The address is https://zohucabs.in/ (domain and DNS at GoDaddy). Keep the `CNAME` file: it connects the domain.
+
 ## 4. If the web address changes
 
-Search for `https://rajasethi874-ops.github.io/zohu-cabs/` and replace all with the new address, keeping the `/` at the end. Do this in:
+Search for `https://zohucabs.in/` and replace all with the new address, keeping the `/` at the end. Do this in:
 
 - `index.html`
 - `jaipur-to-delhi-cab/index.html`
@@ -29,15 +31,13 @@ Search for `https://rajasethi874-ops.github.io/zohu-cabs/` and replace all with 
 - `robots.txt`
 - `sitemap.xml`
 
-For a custom domain, also enter it in Settings > Pages and follow GitHub's DNS steps.
+Also enter the new domain in Settings > Pages and follow GitHub's DNS steps.
 
 ## 5. After publishing: get found on Google
 
 1. Add the site in [Google Search Console](https://search.google.com/search-console) as a "URL prefix" property.
 2. Open Sitemaps and submit `sitemap.xml`.
 3. When you make a real change to a page, update its `lastmod` date in `sitemap.xml`.
-
-Search engines read `robots.txt` only at the root of a domain, so the copy here is ignored while the site lives at `/zohu-cabs/`. That blocks nothing, but it means you must submit the sitemap yourself. A custom domain fixes this and is better for SEO in the long run.
 
 ## Photo credits
 
