@@ -73,7 +73,6 @@ if (form) {
       bubble.textContent = text;
       if (!calm.matches && bubble.animate) bubble.animate([{ transform: "scale(.94)" }, { transform: "none" }], { duration: 400, easing: "cubic-bezier(.16,1,.3,1)" });
     }
-    sends.forEach(a => aim(a, text));
   };
   const showForm = () => form.scrollIntoView({ block: form.offsetHeight > innerHeight - 100 ? "start" : "center", behavior: calm.matches ? "auto" : "smooth" });
 
@@ -82,17 +81,21 @@ if (form) {
     if (e.target === f.date && f.date.value && f.back.value < f.date.value) f.back.value = f.date.value;
     sync();
   });
+  const send = () => {
+    const url = link(compose());
+    if (touch) location.href = url; else window.open(url, "_blank", "noopener"); // noopener always returns null, so the result says nothing
+  };
   form.addEventListener("submit", e => {
     e.preventDefault(); sync();
     if (!form.reportValidity()) return;
-    const url = link(compose());
-    if (touch) location.href = url; else window.open(url, "_blank", "noopener"); // noopener always returns null, so the result says nothing
+    send();
   });
   // The other WhatsApp buttons send the same trip, so they need the same checks.
+  // Their href stays a plain chat link: Google Analytics records link addresses, and trip details must not reach it.
   sends.forEach(a => a.addEventListener("click", e => {
-    sync();
-    if (form.checkValidity()) return;
-    e.preventDefault(); showForm(); setTimeout(() => form.reportValidity(), calm.matches ? 0 : 700);
+    e.preventDefault(); sync();
+    if (form.checkValidity()) return send();
+    showForm(); setTimeout(() => form.reportValidity(), calm.matches ? 0 : 700);
   }));
 
   let turn = 0, flip;
